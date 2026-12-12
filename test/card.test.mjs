@@ -573,3 +573,29 @@ test("Auto Backup is dropped once Home Assistant's own backups have a last backu
     ["backup"],
   );
 });
+test("visual editor: schema and labels set again once the language's translations are in", () => {
+  // Until its file has loaded, a language reads the English texts (scripts/i18n-split.mjs).
+  const fr = { ...bk.STRINGS.fr };
+  for (const k of Object.keys(fr)) bk.STRINGS.fr[k] = bk.STRINGS.en[k];
+  const doc = bk.window.document;
+  const create = doc.createElement;
+  let form;
+  doc.createElement = (tag) => (form = { tag, listeners: {}, addEventListener(type, fn) { this.listeners[type] = fn; } });
+  try {
+    const ed = new (bk.element("backup-card-editor"))();
+    const config = { type: "custom:backup-card", language: "fr" };
+    ed.setConfig(config);
+    ed.hass = makeHass();
+    const [schema, label] = [form.schema, form.computeLabel];
+    assert.equal(label({ name: "title" }), bk.STRINGS.en.title);
+    Object.assign(bk.STRINGS.fr, fr);
+    // The redraw the translations loader asks for once the file is in.
+    ed.setConfig(config);
+    assert.notEqual(form.schema, schema);
+    assert.notEqual(form.computeLabel, label);
+    assert.equal(form.computeLabel({ name: "title" }), fr.title);
+  } finally {
+    Object.assign(bk.STRINGS.fr, fr);
+    doc.createElement = create;
+  }
+});
