@@ -10,6 +10,7 @@ import "./visual-editors.js";
 import "./register.js";
 import "./discovery.js";
 import "./styles-2.js";
+import "./scene.js";
 import "./illustrated-header.js";
 import "./cards.js";
 import "./visual-editors-2.js";
