@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0 - 2026-12-22
+
+### Features
+- The illustrated header moves from a bare server room to an archive room: shelves of labelled tapes, the server and its backup disk, a crate under the window, the sky behind the cloud. The five states keep their link, marks and animations; the link turns green when everything is up to date, and a failed backup also turns its tape red.
+
 ## 1.2.9 - 2026-12-12
 
 ### Fixes

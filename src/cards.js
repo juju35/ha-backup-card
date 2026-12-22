@@ -7,7 +7,8 @@ import { BASE_STYLE, MINI_STYLE, ring } from "./styles.js";
 import { CardBase, withMini } from "./card-base.js";
 import { CLS, RANK, fmtSize, ownBackupDated, resolve, sourceState } from "./discovery.js";
 import { BACKUP_STYLE, art } from "./styles-2.js";
-import { BK_BANNER_STYLE, bkIsNight, bkSceneSvg } from "./illustrated-header.js";
+import { BK_BANNER_STYLE, bkIsNight } from "./illustrated-header.js";
+import { bkSceneSvg } from "./scene.js";
 
 export let bkUid = 0;
 
@@ -166,7 +167,7 @@ export class BackupCard extends CardBase {
     const pill = `<span class="chip ${cls}${sum.chip.entity ? " clickable" : ""}"${moreInfo(sum.chip.entity)} title="${esc(label)}" aria-label="${esc(
       label,
     )}"><span class="dot"></span><span class="chip-text">${esc(label)}</span></span>`;
-    return `<div class="banner bk-${state}${bkIsNight(this._hass, c) ? " night" : ""}">${bkSceneSvg(state, this._uid)}<div class="bk-ground" aria-hidden="true"></div>
+    return `<div class="banner bk-${state}${bkIsNight(this._hass, c) ? " night" : ""}">${bkSceneSvg(state, this._uid, bkIsNight(this._hass, c))}<div class="bk-ground" aria-hidden="true"></div>
       <div class="htext"><div class="type-icon ${cls}${sum.chip.entity ? " clickable" : ""}"${moreInfo(sum.chip.entity)} title="${esc(sum.chip.text)}" aria-label="${esc(sum.chip.text)}">${svgIcon(ICONS.cloud)}</div>
         <div class="titles"><div class="tline"><div class="name">${esc(title)}</div>${pill}</div>${sub ? `<div class="sub">${esc(sub)}</div>` : ""}</div></div>${this._zoomButton()}</div>`;
   }
