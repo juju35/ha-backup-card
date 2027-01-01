@@ -45,6 +45,7 @@ export default {
   show_subtitle: "Vis undertitel",
   no_registry: "Dette kort kræver Home Assistant 2024.8 eller nyere.",
   unavailable: "Utilgængelig",
+  animations: "Animationer",
   illustration: "Animeret illustration",
   illustration_theme: "Illustrationens tema",
   theme_auto: "Automatisk: nat med et mørkt tema, dag med et lyst tema",

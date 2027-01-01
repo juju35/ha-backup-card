@@ -45,6 +45,7 @@ export default {
   show_subtitle: "Показувати підзаголовок",
   no_registry: "Для цієї картки потрібен Home Assistant 2024.8 або новіший.",
   unavailable: "Недоступно",
+  animations: "Анімації",
   illustration: "Анімована ілюстрація",
   illustration_theme: "Тема ілюстрації",
   theme_auto: "Автоматично: ніч з темною темою, день зі світлою темою",

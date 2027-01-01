@@ -45,6 +45,7 @@ export default {
   show_subtitle: "Mostrar subtítulo",
   no_registry: "Este cartão requer o Home Assistant 2024.8 ou posterior.",
   unavailable: "Indisponível",
+  animations: "Animações",
   illustration: "Ilustração animada",
   illustration_theme: "Tema da ilustração",
   theme_auto: "Automático: noite com um tema escuro, dia com um tema claro",
